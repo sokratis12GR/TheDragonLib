@@ -189,8 +189,10 @@ public class EntryPickerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        super.extractRenderState(graphics);
         graphics.centeredText(font, fit(title, width - 20), width / 2, 8, COLOR_WHITE);
         if (font.width(title) > width - 20 && mouseY < 20) graphics.setTooltipForNextFrame(font.split(title, 250), mouseX, mouseY);
         if (emptyText != null && pickerList != null && pickerList.children().isEmpty()) {
@@ -233,7 +235,9 @@ public class EntryPickerScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             boolean added = existing.contains(candidate.id());
             boolean picked = selected.contains(candidate.id());
             int x = getContentX();

@@ -401,8 +401,10 @@ public final class RuleListScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        super.extractRenderState(graphics);
         title(graphics, font, title, dirty(), width, mouseX, mouseY);
         subtitle(graphics, font, Component.translatable(ctx.configKey(type.key() + ".tooltip")), width, 22, mouseX, mouseY);
         if (rules.isEmpty()) {
@@ -470,14 +472,14 @@ public final class RuleListScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 int buttonY = getContentY() + (getContentHeight() - 20) / 2;
                 deleteButton.setPosition(getContentRight() - deleteButton.getWidth(), buttonY);
                 openButton.setPosition(deleteButton.getX() - 4 - openButton.getWidth(), buttonY);
                 copyButton.setPosition(openButton.getX() - 4 - copyButton.getWidth(), buttonY);
-                copyButton.extractRenderState(graphics, mouseX, mouseY, a);
-                openButton.extractRenderState(graphics, mouseX, mouseY, a);
-                deleteButton.extractRenderState(graphics, mouseX, mouseY, a);
+                copyButton.extractRenderState(graphics);
+                openButton.extractRenderState(graphics);
+                deleteButton.extractRenderState(graphics);
                 int textY = getContentY() + (getContentHeight() - labelLines.size() * LINE_HEIGHT) / 2 + 1;
                 for (FormattedCharSequence line : labelLines) {
                     graphics.text(font, line, getContentX(), textY, 0xFFFFFFFF);
@@ -534,14 +536,16 @@ public final class RuleListScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+                int mouseX = graphics.mouseX();
+                int mouseY = graphics.mouseY();
                 int buttonY = getContentY() + (getContentHeight() - 20) / 2;
                 deleteButton.setPosition(getContentRight() - deleteButton.getWidth(), buttonY);
                 editButton.setPosition(deleteButton.getX() - 4 - editButton.getWidth(), buttonY);
                 copyButton.setPosition(editButton.getX() - 4 - copyButton.getWidth(), buttonY);
-                copyButton.extractRenderState(graphics, mouseX, mouseY, a);
-                editButton.extractRenderState(graphics, mouseX, mouseY, a);
-                deleteButton.extractRenderState(graphics, mouseX, mouseY, a);
+                copyButton.extractRenderState(graphics);
+                editButton.extractRenderState(graphics);
+                deleteButton.extractRenderState(graphics);
                 int textY = getContentY() + (getContentHeight() - (summaryLines.size() + rawLines.size()) * LINE_HEIGHT) / 2 + 1;
                 for (FormattedCharSequence line : summaryLines) {
                     graphics.text(font, line, getContentX(), textY, error == null ? 0xFFFFFFFF : 0xFFFF5555);

@@ -1,12 +1,10 @@
 {
   "homepage": "https://www.curseforge.com/minecraft/mc-mods/thedragonlib",
   "promos": {
-    "26.3-latest": "1.2.0",
-    "26.3-recommended": "1.2.0"
+    "26.4.1-latest": "1.2.0",
+    "26.4.1-recommended": "1.2.0"
   },
-  "26.3": {
-    "1.0.0": "Updated to 26.3",
-    "1.1.0": "Rule editor update: scrolling form, inline fields, icon toggles, copy/paste, new field kinds and custom rule formats",
-    "1.2.0": "Rule editor: Copy all/Paste with cross-list conversion, field data extensions, grouped rows, unsaved-changes prompt, breadcrumb titles, custom toggle values and wildcard selectors"
+  "26.4.1": {
+    "1.2.0": "Updated to 26.4.1, with the rule editor update: Copy all/Paste with cross-list conversion, field data extensions, grouped rows, unsaved-changes prompt, breadcrumb titles, custom toggle values and wildcard selectors"
   }
 }

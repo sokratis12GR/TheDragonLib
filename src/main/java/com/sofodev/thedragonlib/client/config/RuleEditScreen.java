@@ -14,7 +14,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -462,8 +462,10 @@ final class RuleEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        super.extractRenderState(graphics);
         RuleListScreen.title(graphics, font, title, !type.join(values).equals(original), width, mouseX, mouseY);
         RuleListScreen.subtitle(graphics, font, Component.translatable(ctx.configKey(type.key() + ".tooltip")), width, 22, mouseX, mouseY);
         Component header = activeField >= 0 && type.fields().get(activeField).isPicker()
@@ -545,13 +547,15 @@ final class RuleEditScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+                int mouseX = graphics.mouseX();
+                int mouseY = graphics.mouseY();
                 int y = getContentY();
                 int x = getContentX();
                 for (Cell cell : cells) {
                     if (cell.extra()) {
                         cell.widget().setPosition(x, y);
-                        cell.widget().extractRenderState(graphics, mouseX, mouseY, a);
+                        cell.widget().extractRenderState(graphics);
                         x += cell.widget().getWidth() + cell.gapAfter();
                         continue;
                     }
@@ -569,7 +573,7 @@ final class RuleEditScreen extends Screen {
                     }
                     x += cell.labelWidth();
                     cell.widget().setPosition(x, y);
-                    cell.widget().extractRenderState(graphics, mouseX, mouseY, a);
+                    cell.widget().extractRenderState(graphics);
                     extractPickedName(graphics, index, cell.widget(), y);
                     Component note = note(index);
                     if (note != null && font.width(note) <= cell.widget().getWidth()) {
@@ -603,12 +607,12 @@ final class RuleEditScreen extends Screen {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             extractDefaultSprite(graphics);
             int x = getX() + 2;
             int y = getY() + 2;
             graphics.fill(x, y, x + 16, y + 16, type.fields().get(index).isOn(values[index]) ? 0xFFD8D8D8 : 0xFF2B2B2B);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, x, y, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, icon, x, y, 16, 16);
         }
     }
 
@@ -655,7 +659,9 @@ final class RuleEditScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+                int mouseX = graphics.mouseX();
+                int mouseY = graphics.mouseY();
                 int x = getContentX();
                 int textY = getContentY() + (getContentHeight() - font.lineHeight) / 2 + 1;
                 int right = x + getContentWidth();

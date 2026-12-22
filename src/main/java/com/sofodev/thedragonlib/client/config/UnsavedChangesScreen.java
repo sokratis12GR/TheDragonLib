@@ -55,8 +55,8 @@ final class UnsavedChangesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, height / 2 - 30, 0xFFFFFF55);
         graphics.centeredText(font, ui("unsaved.message", "Save the changes before leaving?"), width / 2, height / 2 - 14, 0xFFFFFFFF);
     }

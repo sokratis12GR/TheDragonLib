@@ -1,6 +1,6 @@
-# 26.3 - 1.2.0
+# 26.4.1 - 1.2.0
 
-Brings the 26.1.2 - 1.5.0 rule editor update to 26.3.
+Updated to Minecraft 26.4.1 (NeoForge 26.4.1.5-beta). Includes the rule editor update from 26.1.2 - 1.5.0 (26.2/26.3 - 1.2.0).
 
 ### Rule Editor
 - Added `client.config.RuleClipboard` - copied lines start with a `# <mod>:<key>` header naming the list they came from. Paste also accepts lines copied straight from the `.toml` file.
@@ -15,3 +15,6 @@ Brings the 26.1.2 - 1.5.0 rule editor update to 26.3.
 - `EntryPickerScreen.Candidate` can have a custom detail line, and `EntryPickerScreen.withEmptyText` shows a message when nothing matches.
 - `EntryPickerScreen` titles and entries are cut off with the full text on hover instead of running past the screen edge.
 - Fixed the suggestion list staying up on the previous picker after focusing a number, toggle or other field, and text cursors showing in more than one input.
+
+### For mod developers
+- Rule editor screens follow the 26.4.1 GUI API: render methods take only a `GuiGraphicsExtractor` and read the mouse position from it, and sprites use `GuiPipeline.TEXTURED`. Subclasses of these screens need the same changes.
