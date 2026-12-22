@@ -8,21 +8,42 @@
 
 ## About
 
-TheDragonLib is a shared library mod for **NeoForge**, created and maintained by **[sokratis12GR | SoFoDev](https://sokratis.space)**. It has no content of its own — it's a utility and GUI toolkit used by (most of) SoFoDev's other mods, such as **[ArmorPlus](https://www.curseforge.com/minecraft/mc-mods/armorplus)**, **[Sword-Displays](https://www.curseforge.com/minecraft/mc-mods/sword-displays)** and **[Mob-Settings](https://www.curseforge.com/minecraft/mc-mods/mob-settings/)**, to avoid reimplementing the same config boilerplate, GUI pickers and small utilities in every mod.
+TheDragonLib is a **configuration toolkit** for **NeoForge** mods, created and maintained by **[sokratis12GR | SoFoDev](https://sokratis.space)**. It takes the work out of defining, registering and editing mod configs, and turns plain text config lists into proper in-game editors with searchable pickers, validated multi-field rules and copy/paste between lists.
 
-### Features
+It powers the config screens of (most of) SoFoDev's mods, such as **[ArmorPlus](https://www.curseforge.com/minecraft/mc-mods/armorplus)**, **[Sword-Displays](https://www.curseforge.com/minecraft/mc-mods/sword-displays)** and **[Mob-Settings](https://www.curseforge.com/minecraft/mc-mods/mob-settings/)**.
 
-- **Config helpers** — build and register a `ModConfigSpec` in one call instead of repeating NeoForge's builder/register boilerplate per mod.
-- **Config screen GUI widgets** — a searchable, category-filterable entry picker (`EntryPickerScreen`), a registry-backed candidate source for it (`RegistryCandidates`), a pick-or-type-manually list screen (`PickerListScreen`), and a heavier multi-field validated rule editor (`RuleType`/`RuleListScreen`/`RuleEditScreen`) for config lists that need more than a flat list of ids, with copy/paste between lists, grouped rows and an unsaved-changes prompt.
-- **Client rendering helpers** (`PoseStackHelper`, `RenderingUtils`, `GLStateHelper`, `ClientUtills`) — `PoseStack` transforms and limb-swing animation math for block entity/model renderers.
+## Configuration features
+
+### Defining and registering configs
+- **One-call `ModConfigSpec` setup** (`ConfigHelper`/`ConfigHolder`) - build and register a spec without repeating NeoForge's builder/register boilerplate in every mod.
+- **Config screen wiring** (`ConfigScreenHelper`) - hook up NeoForge's built-in `ConfigurationScreen`, or swap in custom screens for individual list keys.
+
+### Picking entries instead of typing ids
+- **Searchable entry picker** (`EntryPickerScreen`) - filter by category and search, select one or many entries at once.
+- **Registry-backed candidates** (`RegistryCandidates`) - items, entities, biomes, enchantments and more, with a fallback for datapack registries when no world is loaded.
+- **Pick-or-type list screen** (`PickerListScreen`) - a drop-in replacement for a config list that adds a picker button next to manual entry.
+
+### Rule editor for multi-field config lists
+For lists where each line holds several values (e.g. `"entry_id|other_id|1|0.05"`), `RuleType`/`RuleListScreen`/`RuleEditScreen` give you a full editor:
+- **Validated fields** - pickers, numbers, chances and toggles, each checked as you type.
+- **Flexible layout** - a scrolling form, fields sharing a row, icon toggles and grey placeholders for empty optional values.
+- **Copy and paste** - move lines between lists, paste straight from the `.toml` file, and convert lines between different rule lists field by field.
+- **Grouping** - collapse lines that share a value into a single row.
+- **Extra data after ids** (`FieldExtension`) - edit item components or entity NBT in their own screen.
+- **Tags and whole mods** (`RuleSuggestionSource.selectors`) - values like `#minecraft:logs` or `modid:*`.
+- **Unsaved-changes prompt** - Save, Discard or Keep editing when leaving with changes.
+
+### Other utilities
+- **Roman numerals** (`RomanNumeralUtil`).
+- **Client rendering helpers** (`PoseStackHelper`, `RenderingUtils`, `GLStateHelper`, `ClientUtills`) - `PoseStack` transforms and limb-swing animation math for block entity/model renderers.
 
 ## For Players
 
-TheDragonLib doesn't add any content or features visible by itself — install it only because another mod (e.g. ArmorPlus) lists it as a required dependency.
+TheDragonLib doesn't add any content of its own - install it because another mod (e.g. ArmorPlus) lists it as a required dependency. What you'll notice is the config screens of those mods: pickers instead of typing ids by hand, and editors that check your values before saving.
 
 ## For Modders
 
-See [Adding TheDragonLib to your mod](#adding-thedragonlib-to-your-mod) and [Usage Examples](#usage-examples) below for how to depend on and use the library in your own NeoForge mod.
+See [Adding TheDragonLib to your mod](#adding-thedragonlib-to-your-mod) and the [Configuration guide](#configuration-guide) below.
 
 ## Download
 
@@ -59,9 +80,9 @@ And declare the dependency in `neoforge.mods.toml`:
     side = "BOTH"
 ```
 
-## Usage Examples
+## Configuration guide
 
-### Config: building and registering a `ModConfigSpec`
+### Building and registering a `ModConfigSpec`
 
 `ConfigHelper`/`ConfigHolder` wrap the usual `ModConfigSpec.Builder().configure(...)` boilerplate:
 
@@ -84,7 +105,7 @@ MyConfig.HOLDER.register(modContainer, ModConfig.Type.COMMON);
 ConfigHolder<MyConfig> holder = ConfigHelper.buildAndRegister(modContainer, ModConfig.Type.COMMON, MyConfig::new);
 ```
 
-### Config screen: wiring NeoForge's built-in `ConfigurationScreen`
+### Wiring NeoForge's built-in `ConfigurationScreen`
 
 If none of your config lists need a picker button, this is all you need:
 
@@ -220,6 +241,8 @@ wildcards and rejected by fields that don't.
 Your translations need the `ui` keys `copy`, `paste`, `copied` and `pasted` for the buttons that copy an
 entry as text and paste it back. The newer keys (`copyAll`, `pasteLines.*`, `copiedAll`, `group.*` and
 `unsaved.*`) have English fallbacks, so you only need to add them if you want to translate them.
+
+## Other utilities
 
 ### Roman numerals
 
