@@ -8,17 +8,17 @@
 
 ## About
 
-TheDragonLib is a shared library mod for **NeoForge**, created and maintained by **[sokratis12GR | SoFoDev](https://sokratis.space)**. It has no content of its own — it's a utility and GUI toolkit used by (most of) SoFoDev's other mods, such as **[ArmorPlus](https://www.curseforge.com/minecraft/mc-mods/armorplus)**, **[Sword-Displays](https://www.curseforge.com/minecraft/mc-mods/sword-displays)** and **[Mob-Settings](https://www.curseforge.com/minecraft/mc-mods/mob-settings/)**, to avoid reimplementing the same config boilerplate, GUI pickers and small utilities in every mod.
+TheDragonLib is a shared library mod for **NeoForge**, created and maintained by **[sokratis12GR | SoFoDev](https://sokratis.space)**. It has no content of its own - it's a utility and GUI toolkit used by (most of) SoFoDev's other mods, such as **[ArmorPlus](https://www.curseforge.com/minecraft/mc-mods/armorplus)**, **[Sword-Displays](https://www.curseforge.com/minecraft/mc-mods/sword-displays)** and **[Mob-Settings](https://www.curseforge.com/minecraft/mc-mods/mob-settings/)**, to avoid reimplementing the same config boilerplate, GUI pickers and small utilities in every mod.
 
 ### Features
 
-- **Config helpers** — build and register a `ModConfigSpec` in one call instead of repeating NeoForge's builder/register boilerplate per mod.
-- **Config screen GUI widgets** — a searchable, category-filterable entry picker (`EntryPickerScreen`), a registry-backed candidate source for it (`RegistryCandidates`), a pick-or-type-manually list screen (`PickerListScreen`), and a heavier multi-field validated rule editor (`RuleType`/`RuleListScreen`/`RuleEditScreen`) for config lists that need more than a flat list of ids, with copy/paste between lists, grouped rows and an unsaved-changes prompt.
-- **Client rendering helpers** (`PoseStackHelper`, `RenderingUtils`, `GLStateHelper`, `ClientUtills`) — `PoseStack` transforms and limb-swing animation math for block entity/model renderers.
+- **Config helpers** - build and register a `ModConfigSpec` in one call instead of repeating NeoForge's builder/register boilerplate per mod.
+- **Config screen GUI widgets** - a searchable, category-filterable entry picker (`EntryPickerScreen`), a registry-backed candidate source for it (`RegistryCandidates`), a pick-or-type-manually list screen (`PickerListScreen`), and a heavier multi-field validated rule editor (`RuleType`/`RuleListScreen`/`RuleEditScreen`) for config lists that need more than a flat list of ids, with copy/paste between lists, grouped rows and an unsaved-changes prompt.
+- **Client rendering helpers** (`PoseStackHelper`, `RenderingUtils`, `GLStateHelper`, `ClientUtills`) - `PoseStack` transforms and limb-swing animation math for block entity/model renderers.
 
 ## For Players
 
-TheDragonLib doesn't add any content or features visible by itself — install it only because another mod (e.g. ArmorPlus) lists it as a required dependency.
+TheDragonLib doesn't add any content or features visible by itself - install it only because another mod (e.g. ArmorPlus) lists it as a required dependency.
 
 ## For Modders
 
